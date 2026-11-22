@@ -1,0 +1,46 @@
+﻿@model CreateMemberShipViewModel
+@{
+    ViewData["Title"] = "Create Membership";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <header class="mb-4">
+                <h3 class="text-primary-color">New Membership</h3>
+                <p class="text-muted mb-0">The membership starts today and ends after the plan duration.</p>
+            </header>
+
+            <form method="post" asp-controller="Memberships" asp-action="Create">
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="MemberId" class="form-label"></label>
+                    <select asp-for="MemberId" asp-items="ViewBag.Members" class="form-select">
+                        <option value="">-- Select Member --</option>
+                    </select>
+                    <span asp-validation-for="MemberId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PlanId" class="form-label"></label>
+                    <select asp-for="PlanId" asp-items="ViewBag.Plans" class="form-select">
+                        <option value="">-- Select Plan --</option>
+                    </select>
+                    <span asp-validation-for="PlanId" class="text-danger"></span>
+                </div>
+
+                <footer class="d-flex justify-content-end gap-2 mt-4 mb-5">
+                    <a asp-controller="Memberships" asp-action="Index" class="btn btn-outline">Cancel</a>
+                    <button type="submit" class="btn btn-fill">Create Membership</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

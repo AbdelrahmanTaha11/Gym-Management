@@ -1,0 +1,92 @@
+﻿@model IEnumerable<SessionViewModel>
+@{
+    ViewData["Title"] = "Sessions Schedule";
+    var from = (DateTime)ViewBag.From;
+    var to = (DateTime)ViewBag.To;
+    var previousStart = (string)ViewBag.PreviousStart;
+    var nextStart = (string)ViewBag.NextStart;
+}
+
+<div class="container">
+
+    <header class="d-flex justify-content-between mt-5 mb-4 align-items-center flex-wrap gap-3">
+        <div>
+            <h2 class="text-primary-color mb-0">Sessions Schedule</h2>
+            <p class="text-muted mb-0">@from.ToString("MMM dd, yyyy") - @to.ToString("MMM dd, yyyy")</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a asp-controller="Sessions" asp-action="Schedule" asp-route-start="@previousStart" class="btn btn-outline">
+                <i class="bi bi-chevron-left me-1"></i>Previous
+            </a>
+            <a asp-controller="Sessions" asp-action="Schedule" class="btn btn-outline">Today</a>
+            <a asp-controller="Sessions" asp-action="Schedule" asp-route-start="@nextStart" class="btn btn-outline">
+                Next<i class="bi bi-chevron-right ms-1"></i>
+            </a>
+            <a asp-controller="Sessions" asp-action="Create" class="btn btn-fill">
+                <i class="bi bi-plus-lg me-1"></i>Add Session
+            </a>
+        </div>
+    </header>
+
+    @for (int i = 0; i < 7; i++)
+    {
+        var day = from.AddDays(i);
+        var daySessions = Model.Where(s => s.StartDate.Date == day.Date).ToList();
+
+        <div class="card shadow-sm border-0 mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center @(day.Date == DateTime.Today ? "bg-primary-color text-white" : "bg-light")">
+                <h5 class="mb-0">
+                    <i class="bi bi-calendar-event me-2"></i>@day.ToString("dddd, MMM dd")
+                    @if (day.Date == DateTime.Today)
+                    {
+                        <span class="badge bg-light text-dark ms-2">Today</span>
+                    }
+                </h5>
+                <span class="badge bg-secondary">@daySessions.Count sessions</span>
+            </div>
+
+            @if (daySessions.Any())
+            {
+                <ul class="list-group list-group-flush">
+                    @foreach (var session in daySessions)
+                    {
+                        <li class="list-group-item py-3">
+                            <div class="row align-items-center g-2">
+                                <div class="col-12 col-md-3">
+                                    <i class="bi bi-clock text-primary-color me-2"></i>
+                                    <span class="fw-bold">@session.TimeRangeDisplay</span>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <span class="fw-bold">@session.CategoryName</span>
+                                    <div class="small text-muted">@session.Description</div>
+                                </div>
+                                <div class="col-6 col-md-2">
+                                    <i class="bi bi-person-badge text-primary-color me-1"></i>@session.TrainerName
+                                </div>
+                                <div class="col-6 col-md-2">
+                                    @if (session.AvailableSlots <= 0)
+                                    {
+                                        <span class="badge bg-danger">Full</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">@session.AvailableSlots / @session.Capacity slots</span>
+                                    }
+                                </div>
+                                <div class="col-12 col-md-1 text-md-end">
+                                    <a asp-controller="Sessions" asp-action="Details" asp-route-id="@session.Id" class="btn btn-outline btn-sm">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <div class="card-body text-muted text-center py-3">No sessions scheduled</div>
+            }
+        </div>
+    }
+</div>

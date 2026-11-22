@@ -1,0 +1,69 @@
+﻿@using GymManagement.BLL.ViewModels.Trainer
+@model TrainerViewModel
+@{
+    ViewData["Title"] = "Trainer Details";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header bg-primary-color text-white text-center py-5">
+                    <i class="bi bi-person-badge display-4 mb-3"></i>
+                    <h2 class="mb-0">@Model.Name</h2>
+                    <span class="badge bg-light text-dark mt-2">@Model.Specialty Trainer</span>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="bi bi-envelope text-primary-color fs-4 me-3"></i>
+                        <div>
+                            <h6 class="mb-0 text-muted">Email</h6>
+                            <p class="mb-0 fw-bold">@Model.Email</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="bi bi-telephone text-primary-color fs-4 me-3"></i>
+                        <div>
+                            <h6 class="mb-0 text-muted">Phone</h6>
+                            <p class="mb-0 fw-bold">@Model.Phone</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="bi bi-calendar-date text-primary-color fs-4 me-3"></i>
+                        <div>
+                            <h6 class="mb-0 text-muted">Date Of Birth</h6>
+                            <p class="mb-0 fw-bold">@Model.DateOfBirth</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="bi bi-gender-ambiguous text-primary-color fs-4 me-3"></i>
+                        <div>
+                            <h6 class="mb-0 text-muted">Gender</h6>
+                            <p class="mb-0 fw-bold">@Model.Gender</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="bi bi-geo-alt text-primary-color fs-4 me-3"></i>
+                        <div>
+                            <h6 class="mb-0 text-muted">Address</h6>
+                            <p class="mb-0 fw-bold">@Model.Address</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between gap-2">
+                        <a asp-controller="Trainers" asp-action="Index" class="btn btn-outline flex-fill">Back to List</a>
+                        <a asp-controller="Trainers" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-fill flex-fill">Edit</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
